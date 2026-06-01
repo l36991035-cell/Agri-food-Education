@@ -28,15 +28,15 @@
   <span class="filter-label">篩選：</span>
   <button class="filter-btn active" data-filter="all">全部</button>
   <button class="filter-btn" data-filter="build">🏗 施工進度</button>
-  <button class="filter-btn" data-filter="design">💡 設計理念</button>
-  <button class="filter-btn" data-filter="brand">🌾 品牌理念</button>
+  <button class="filter-btn" data-filter="recipe">🍳 DIY 食譜</button>
   <button class="filter-btn" data-filter="visitor">👥 旅客紀錄</button>
 </div>
 
 <div class="diary-layout">
   <div class="diary-entries" id="diary-entries">
 
-    <!-- 每新增一篇日記，複製以下 .diary-card 區塊，修改 data-category、日期、標題、內容、連結 -->
+    <!-- 新增日記請由上往下，最新的放最前面，依日期由新到舊排列 -->
+
     <div class="diary-card" data-category="build">
       <div class="diary-card-header">
         <span class="diary-tag tag-build">施工進度</span>
@@ -54,14 +54,130 @@
       </div>
     </div>
 
+    <div class="diary-card" data-category="recipe">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-recipe">🍳 DIY 食譜</span>
+        <span class="diary-card-date">2025 年 6 月 10 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">古早味白糖粿：用正益糯米粉，在家也能做</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/recipe/baitangguo.png" alt="白糖粿食譜" style="object-fit:contain; background:#fff8e1;">
+        </div>
+        <p class="diary-card-excerpt">白糖粿，裹上花生粉芝麻粉、淋上煉乳，是許多人市場記憶裡的古早味。和德幼兒園的孩子捏出了各種形狀，氣炸鍋一烤，香氣四溢……</p>
+        <a href="diary-2025-06-10-古早味白糖粿食譜.html" class="read-more">查看完整食譜 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2025 年 6 月 10 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">和德幼兒園：夏天的稻田是綠色的，麻糬是自己捏的</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/hede/01-green-field.jpg" alt="夏日綠稻田">
+          <img src="images/diary/hede/03-girls-mochi.jpg" alt="女孩們和麻糬">
+          <img src="images/diary/hede/06-artwork.jpg" alt="孩子的作品展">
+        </div>
+        <p class="diary-card-excerpt">六月的稻田是綠色的，稻穗正在慢慢長大。孩子們把米變成麻糬，又把這天的記憶畫成圖，貼滿了整面公布欄——食農教育讓孩子帶走的，不是知識，是記憶……</p>
+        <a href="diary-2025-06-10-和德幼兒園.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2024 年 12 月 20 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">愛森倫幼兒園「控窯趣」：煙升起來的那一刻</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/aisen/03-kiln.jpg" alt="田裡的控窯">
+          <img src="images/diary/aisen/05-field.jpg" alt="孩子在稻田裡">
+          <img src="images/diary/aisen/02-lecture.jpg" alt="食農教育解說">
+        </div>
+        <p class="diary-card-excerpt">當第一縷白煙從窯堆升起，孩子們安靜了一秒，然後同時發出驚呼。幾十個橘色身影圍著冒煙的窯，臉上是真實的驚奇……</p>
+        <a href="diary-2024-12-20-愛森倫幼兒園.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2024 年 1 月 23 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">德興幼兒園：稻草人、挖窯、啃玉米的冬日冒險</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/dexing/02-dig.jpg" alt="志工挖窯坑">
+          <img src="images/diary/dexing/05-corn.jpg" alt="孩子啃玉米">
+          <img src="images/diary/dexing/03-field.jpg" alt="稻田寬景">
+        </div>
+        <p class="diary-card-excerpt">孩子自動往前靠，圍成了一個密密實實的圓。沒有人叫他們站好，他們自己就知道這個時刻值得靠近。火光映在臉上，每個人的眼睛都亮著……</p>
+        <a href="diary-2024-01-23-德興幼兒園.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2024 年 1 月 18 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">哈羅蒙特梭利幼兒園：當 IB 孩子遇見稻田</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/harrow/03-girl-soil.jpg" alt="小女孩捧著泥土笑得燦爛">
+          <img src="images/diary/harrow/01-field-walk.jpg" alt="孩子走進稻田">
+          <img src="images/diary/harrow/02-kiln-build.jpg" alt="堆石頭建窯">
+        </div>
+        <p class="diary-card-excerpt">小女孩戴著草帽，把一塊土捧到鏡頭前，笑得像是手上捧著一件寶貝。一所國際學校的孩子，在老碾米廠裡，捧著一塊土，笑得那麼真……</p>
+        <a href="diary-2024-01-18-哈羅蒙特梭利幼兒園.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2023 年 3 月 17 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">成陽幼兒園「田裡趣」：孩子坐在棧板上的那個下午</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/seyang/03-planting.jpg" alt="親手插秧">
+          <img src="images/diary/seyang/01-milling.jpg" alt="碾米操作">
+          <img src="images/diary/seyang/05-factory.jpg" alt="工廠裡的孩子">
+        </div>
+        <p class="diary-card-excerpt">孩子坐在工業用棧板上，背後是水泥牆和大型設備。活動辦得熱鬧，孩子也很快樂——只是這個空間，從來就不是為他們設計的……</p>
+        <a href="diary-2023-03-17-成陽幼兒園.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
+    <div class="diary-card" data-category="visitor">
+      <div class="diary-card-header">
+        <span class="diary-tag tag-visitor">旅客紀錄</span>
+        <span class="diary-card-date">2020 年 8 月 13 日</span>
+      </div>
+      <div class="diary-card-body">
+        <h2 class="diary-card-title">那一年，我們第一次把孩子帶進工廠</h2>
+        <div class="diary-card-photos">
+          <img src="images/diary/water2020/01-mock-plant.jpg" alt="紙板模擬插秧">
+          <img src="images/diary/water2020/02-lecture.jpg" alt="工廠內解說">
+          <img src="images/diary/water2020/04-rice-demo.jpg" alt="認識稻米">
+        </div>
+        <p class="diary-card-excerpt">孩子們蹲在水泥地上，把假秧苗一根一根插進紙板格子裡。設備很陽春，但那個專注的樣子，讓我們覺得這件事是對的——只是還不夠好……</p>
+        <a href="diary-2020-08-13-水田生態兒童體驗營.html" class="read-more">繼續閱讀 →</a>
+      </div>
+    </div>
+
   </div>
 
   <aside class="diary-sidebar">
     <div class="sidebar-block">
       <div class="sidebar-block-title">日記分類</div>
       <div class="sidebar-item"><span>🏗 施工進度</span><span class="sidebar-count" id="count-build">0</span></div>
-      <div class="sidebar-item"><span>💡 設計理念</span><span class="sidebar-count" id="count-design">0</span></div>
-      <div class="sidebar-item"><span>🌾 品牌理念</span><span class="sidebar-count" id="count-brand">0</span></div>
+      <div class="sidebar-item"><span>🍳 DIY 食譜</span><span class="sidebar-count" id="count-recipe">0</span></div>
       <div class="sidebar-item"><span>👥 旅客紀錄</span><span class="sidebar-count" id="count-visitor">0</span></div>
     </div>
   </aside>
@@ -90,7 +206,7 @@
     });
   });
 
-  const counts = { build: 0, design: 0, brand: 0, visitor: 0 };
+  const counts = { build: 0, recipe: 0, visitor: 0 };
   cards.forEach(card => { if (counts[card.dataset.category] !== undefined) counts[card.dataset.category]++; });
   Object.entries(counts).forEach(([k, v]) => {
     const el = document.getElementById('count-' + k);

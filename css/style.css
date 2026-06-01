@@ -99,8 +99,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 1px;
 }
 .tag-build   { background: #e8f5e9; color: #2e7d32; }
-.tag-design  { background: #fff3e0; color: #e65100; }
-.tag-brand   { background: #e3f2fd; color: #1565c0; }
+.tag-recipe  { background: #fff8e1; color: #f57f17; }
 .tag-visitor { background: #fce4ec; color: #880e4f; }
 
 /* ── Diary Card (listing page) ── */

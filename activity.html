@@ -6,140 +6,273 @@
   <title>活動體驗 — 正益碾米食農教育場域</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .journey { max-width: 700px; margin: 0 auto; padding: 48px 32px 64px; }
-
-    .journey-opening {
-      margin-bottom: 48px;
-      padding-bottom: 40px;
-      border-bottom: 1px dashed var(--border);
+    /* ── Hero ── */
+    .act-hero {
+      background: linear-gradient(155deg, #1b2e14 0%, #2d4a22 60%, #3a5c2e 100%);
+      padding: 72px 48px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+      align-items: center;
     }
-    .journey-opening h2 {
-      font-size: 22px; color: var(--text);
-      margin-bottom: 16px; line-height: 1.4;
-    }
-    .journey-opening p {
-      font-size: 14px; color: #6a5a4a;
-      font-family: var(--sans); line-height: 2.2; margin-bottom: 14px;
-    }
-    .journey-meta {
-      display: flex; gap: 28px; flex-wrap: wrap; margin-top: 20px;
-    }
-    .journey-meta-item { font-family: var(--sans); }
-    .journey-meta-item span {
-      display: block; font-size: 10px;
-      color: var(--text-muted); letter-spacing: 2px; margin-bottom: 3px;
-    }
-    .journey-meta-item strong { font-size: 14px; color: var(--text); }
-
-    /* 階段 */
-    .phase { margin-bottom: 12px; }
-
-    .phase-label {
-      display: flex; align-items: center;
-      gap: 14px; margin-bottom: 18px;
-    }
-    .phase-dot {
-      width: 46px; height: 46px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; flex-shrink: 0;
-    }
-    .dot-summer { background: #e8f5e9; }
-    .dot-autumn { background: #fff3e0; }
-    .dot-winter { background: #e3f2fd; }
-
-    .phase-season {
-      font-size: 10px; color: var(--text-muted);
-      font-family: var(--sans); letter-spacing: 2px; margin-bottom: 3px;
-    }
-    .phase-name { font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
-    .phase-period { font-size: 11px; color: var(--text-muted); font-family: var(--sans); margin-top: 2px; }
-
-    .phase-content p {
-      font-size: 14px; color: #4a3a2a;
-      line-height: 2.2; margin-bottom: 16px;
-    }
-    .phase-tasks {
-      background: var(--bg);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 6px 6px 0;
-      padding: 16px 20px; margin-bottom: 16px;
-    }
-    .phase-tasks-title {
-      font-size: 10px; color: var(--text-muted);
-      font-family: var(--sans); letter-spacing: 2px; margin-bottom: 10px;
-    }
-    .phase-tasks ul { list-style: none; padding: 0; }
-    .phase-tasks li {
-      font-size: 13px; color: #6a5a4a;
-      font-family: var(--sans); padding: 5px 0;
-      line-height: 1.7; border-bottom: 1px solid var(--border);
-    }
-    .phase-tasks li:last-child { border-bottom: none; }
-    .phase-tasks li::before { content: '— '; color: var(--gold); }
-
-    /* 連接文字 */
-    .bridge {
-      padding: 20px 0 20px 60px;
-      font-size: 13px; color: var(--text-muted);
-      font-family: var(--sans); line-height: 1.8;
-      position: relative;
-    }
-    .bridge::before {
-      content: '';
-      position: absolute;
-      left: 22px; top: 0; bottom: 0;
-      width: 2px;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--border) 0px, var(--border) 6px,
-        transparent 6px, transparent 12px
-      );
-    }
-
-    /* 控窯 */
-    .kiln-block {
-      background: #fdf6e3;
-      border: 1px solid #e8d5a0;
-      border-radius: 8px;
-      padding: 22px 24px;
+    .act-hero-eyebrow {
+      font-size: 10px; color: #a5d6a7;
+      letter-spacing: 4px; font-family: var(--sans);
       margin-bottom: 16px;
     }
-    .kiln-block h4 { font-size: 15px; color: #5c3d1e; margin-bottom: 10px; }
-    .kiln-block p {
-      font-size: 13px; color: #6a5a4a;
-      font-family: var(--sans); line-height: 2; margin-bottom: 12px;
+    .act-hero-title {
+      font-size: 32px; color: #fff;
+      line-height: 1.5; margin-bottom: 16px;
     }
-    .kiln-cycle { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .act-hero-title em { font-style: normal; color: #a5d6a7; }
+    .act-hero-desc {
+      font-size: 13px; color: #c8e6c9;
+      font-family: var(--sans); line-height: 2.1; margin-bottom: 28px;
+    }
+    .act-hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .act-badge {
+      font-size: 11px; font-family: var(--sans);
+      padding: 5px 14px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.25); color: #e8f5e9;
+    }
+
+    /* ── 手冊封面旋轉 ── */
+    .solar-ring-wrap {
+      width: 290px; height: 290px;
+      position: relative; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cover-glow {
+      position: absolute; inset: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(165,214,167,0.25) 0%, transparent 70%);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { opacity: 0.6; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.05); }
+    }
+    .cover-ring {
+      width: 270px; height: 270px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+      animation: ring-spin 25s linear infinite;
+      position: relative; z-index: 1;
+    }
+    .cover-ring img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      display: block;
+    }
+    @keyframes ring-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── 三方案卡片 ── */
+    .programs-section {
+      max-width: 920px; margin: 0 auto; padding: 64px 32px;
+    }
+    .programs-lead { font-size: 20px; color: var(--text); margin: 8px 0 36px; line-height: 1.5; }
+    .program-cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+    }
+    .program-card {
+      background: var(--bg); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
+    .program-card:hover { transform: translateY(-4px); }
+    .program-card.featured { border: 2px solid #4caf50; box-shadow: 0 4px 20px rgba(46,125,50,0.18); }
+    .pc-top { padding: 28px 20px 20px; position: relative; }
+    .pc-top.c1 { background: linear-gradient(140deg,#1b2e14,#3d6030); }
+    .pc-top.c2 { background: linear-gradient(140deg,#0d2035,#1a4a7a); }
+    .pc-top.c3 { background: linear-gradient(140deg,#3a2a1a,#6a4a2a); }
+    .featured-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: #ffd54f; color: #3a2e1e;
+      font-size: 10px; font-family: var(--sans); font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; letter-spacing: 1px;
+    }
+    .pc-icon { font-size: 38px; margin-bottom: 10px; }
+    .pc-name { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .pc-sub { font-size: 11px; color: rgba(255,255,255,0.65); font-family: var(--sans); }
+    .pc-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .pc-meta {
+      display: flex; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .pc-meta-item { flex: 1; }
+    .pc-meta-label { font-size: 9px; color: var(--text-muted); font-family: var(--sans); letter-spacing: 2px; margin-bottom: 3px; }
+    .pc-meta-value { font-size: 13px; font-weight: 700; color: var(--text); }
+    .pc-desc { font-size: 12px; color: #6a5a4a; font-family: var(--sans); line-height: 1.9; flex: 1; }
+    .pc-items { list-style: none; padding: 0; }
+    .pc-items li {
+      font-size: 11px; color: #6a5a4a; font-family: var(--sans);
+      padding: 5px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: baseline; gap: 6px;
+    }
+    .pc-items li:last-child { border-bottom: none; }
+    .pc-items li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+    .pc-btn {
+      display: block; text-align: center;
+      padding: 11px; border-radius: 6px;
+      font-size: 12px; font-family: var(--sans); font-weight: 700; letter-spacing: 1px;
+      margin-top: auto;
+    }
+    .btn-c1 { background: #2d4a22; color: #fff; }
+    .btn-c1:hover { background: #1b2e14; }
+    .btn-c2 { background: #1a3a5c; color: #fff; }
+    .btn-c2:hover { background: #0d2035; }
+    .btn-c3 { background: var(--bg-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-c3:hover { background: var(--border); }
+
+    /* ── 對照表 ── */
+    .compare-section {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 32px;
+    }
+    .compare-inner { max-width: 860px; margin: 0 auto; }
+    .compare-table {
+      width: 100%; border-collapse: collapse;
+      font-family: var(--sans); font-size: 13px; margin-top: 28px;
+    }
+    .compare-table th {
+      padding: 14px 16px; color: #fff; font-size: 12px; font-weight: 700; text-align: center;
+    }
+    .compare-table th:first-child { background: transparent; color: var(--text-muted); font-size: 10px; letter-spacing: 2px; text-align: left; }
+    .th1 { background: #2d4a22; }
+    .th2 { background: #1a3a5c; }
+    .th3 { background: #5a3a1a; }
+    .compare-table td {
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      color: #5a4a3a; text-align: center; line-height: 1.7; vertical-align: middle;
+    }
+    .compare-table td:first-child { text-align: left; color: var(--text-muted); font-size: 10px; letter-spacing: 2px; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .big-price { font-size: 20px; font-weight: 700; color: var(--text); }
+    .free-price { font-size: 20px; font-weight: 700; color: #2e7d32; }
+
+    /* ── 方案詳細內容 ── */
+    .detail-section {
+      max-width: 760px; margin: 0 auto;
+      padding: 64px 32px 32px;
+    }
+    .detail-section + .detail-section { padding-top: 0; }
+    .detail-head {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .d-badge {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .db1 { background: #e8f5e9; }
+    .db2 { background: #e3f2fd; }
+    .db3 { background: #fff8e1; }
+    .d-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
+    .d-meta { font-size: 11px; color: var(--text-muted); font-family: var(--sans); letter-spacing: 1px; }
+    .phases { position: relative; padding-left: 28px; }
+    .phases::before {
+      content: ''; position: absolute;
+      left: 8px; top: 8px; bottom: 8px; width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--gold) 0,var(--gold) 6px,transparent 6px,transparent 14px);
+    }
+    .phase { position: relative; margin-bottom: 24px; }
+    .ph-dot {
+      position: absolute; left: -24px; top: 5px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); display: flex;
+      align-items: center; justify-content: center; font-size: 9px;
+    }
+    .ph-when { font-size: 10px; color: var(--gold); font-family: var(--sans); letter-spacing: 2px; margin-bottom: 4px; }
+    .ph-name { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .ph-list { list-style: none; padding: 0; }
+    .ph-list li {
+      font-size: 13px; color: #5a4a3a;
+      font-family: var(--sans); padding: 5px 0;
+      border-bottom: 1px solid var(--border); line-height: 1.7;
+    }
+    .ph-list li:last-child { border-bottom: none; }
+    .ph-list li::before { content: '— '; color: var(--gold); }
+
+    /* 控窯 highlight */
+    .kiln-box {
+      background: #fdf3e3; border: 1px solid #e8c97a;
+      border-radius: 8px; padding: 18px 20px; margin-top: 12px;
+    }
+    .kiln-box h4 { font-size: 14px; color: #7a4a10; margin-bottom: 8px; }
+    .kiln-box p { font-size: 12px; color: #6a5a3a; font-family: var(--sans); line-height: 2; }
+    .kiln-cycle { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .kiln-step {
       font-size: 11px; font-family: var(--sans);
-      color: #8a6a3a; background: #fff8e8;
-      border: 1px solid #e8d5a0; border-radius: 20px; padding: 3px 12px;
+      background: #fff8e8; border: 1px solid #e8c97a;
+      border-radius: 20px; padding: 3px 12px; color: #8a6a2a;
     }
     .kiln-arrow { color: var(--gold); font-size: 12px; }
 
-    /* 結語 */
-    .closing {
-      margin-top: 48px; padding-top: 32px;
-      border-top: 1px dashed var(--border);
-      text-align: center;
+    /* ── 孩子帶走什麼 ── */
+    .takeaway-section {
+      background: linear-gradient(140deg, #1b2e14, #3a5c2e);
+      padding: 64px 32px; text-align: center;
     }
-    .closing p {
-      font-size: 15px; color: var(--text);
-      line-height: 2; margin-bottom: 32px;
+    .takeaway-section .section-title { color: #a5d6a7; margin-bottom: 10px; }
+    .takeaway-section h2 { font-size: 22px; color: #fff; margin-bottom: 40px; }
+    .takeaway-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 20px; max-width: 720px; margin: 0 auto 40px;
     }
-    .closing em { font-style: normal; color: var(--gold); }
+    .takeaway-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 28px 18px;
+    }
+    .tki { font-size: 42px; margin-bottom: 14px; }
+    .tke { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; font-family: var(--sans); }
+    .tkz { font-size: 11px; color: #a5d6a7; font-family: var(--sans); letter-spacing: 1px; margin-bottom: 10px; }
+    .tkd { font-size: 12px; color: #c8e6c9; font-family: var(--sans); line-height: 1.9; }
 
-    /* 預約 */
-    .booking-box {
-      background: #e8f5e9; border-radius: 8px;
-      padding: 28px; text-align: center;
+    /* ── 預約 ── */
+    .booking-section {
+      max-width: 600px; margin: 0 auto;
+      padding: 64px 32px; text-align: center;
     }
-    .booking-box h2 { font-size: 18px; color: #2e7d32; margin-bottom: 8px; }
-    .booking-box p {
-      font-size: 13px; color: #4a6a4a;
-      font-family: var(--sans); margin-bottom: 16px; line-height: 1.8;
+    .booking-section .section-title { margin-bottom: 10px; }
+    .booking-section h2 { font-size: 22px; margin-bottom: 12px; }
+    .booking-section p { font-size: 13px; color: #6a5a4a; font-family: var(--sans); line-height: 2; margin-bottom: 24px; }
+    .booking-phone { font-size: 32px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+    .booking-sub { font-size: 11px; color: var(--text-muted); font-family: var(--sans); margin-bottom: 24px; }
+    .handbook-dl {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-family: var(--sans);
+      color: #5a4a3a; background: var(--bg-alt);
+      border: 1px solid var(--border); padding: 10px 20px;
+      border-radius: 6px;
     }
-    .phone-number { font-size: 26px; font-weight: 700; color: #1b5e20; letter-spacing: 2px; }
+    .handbook-dl:hover { background: var(--border); }
+
+    /* ── 捲動淡入 ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.d1 { transition-delay: 0.05s; }
+    .fade-up.d2 { transition-delay: 0.15s; }
+    .fade-up.d3 { transition-delay: 0.25s; }
+
+    @media (max-width: 720px) {
+      .act-hero { grid-template-columns: 1fr; }
+      .solar-ring-wrap { display: none; }
+      .program-cards { grid-template-columns: 1fr; }
+      .takeaway-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -155,104 +288,230 @@
   </ul>
 </nav>
 
-<div class="page-header">
-  <h1>活動體驗</h1>
-  <p>跟著節氣去冒險 — 從一粒米到一桌菜的生命之旅</p>
-</div>
-
-<div class="journey">
-
-  <!-- 開場直接帶入第一階段 -->
-  <div class="journey-opening">
-    <h2>這是一段為期半年的旅程</h2>
-    <p>
-      正益碾米的食農教育不是一場下午的遠足。從夏天讓孩子在幼兒園插下第一根秧苗開始，一路照顧、等待、收割，最後在冬天帶著自己種的稻穀回到碾米廠，親眼看著它變成白米，再到田間用粗糠燒窯烤地瓜——整段旅程橫跨六個月、三個場域。
+<!-- ── Hero ── -->
+<section class="act-hero">
+  <div class="act-hero-text">
+    <p class="act-hero-eyebrow">FOOD EDUCATION · 食農體驗</p>
+    <h1 class="act-hero-title">結合 <em>24 節氣</em><br>的生命之旅</h1>
+    <p class="act-hero-desc">
+      正益碾米廠以台灣傳統 24 節氣為骨架，設計出三種深度不同的食農教育方案。無論是長達半年的深度課程，或是一日工廠輕體驗，每一種都讓孩子真正感受土地的節奏。
     </p>
-    <p>
-      我們相信，農作物的生命週期就是孩子最好的成長地圖。
-    </p>
-    <div class="journey-meta">
-      <div class="journey-meta-item"><span>時間跨度</span><strong>7月 — 12月，共六個月</strong></div>
-      <div class="journey-meta-item"><span>學習場域</span><strong>幼兒園 ＋ 碾米廠 ＋ 實體農場</strong></div>
-      <div class="journey-meta-item"><span>適合對象</span><strong>幼兒園大班 至 國小低年級</strong></div>
+    <div class="act-hero-badges">
+      <span class="act-badge">🌱 幼兒園大班</span>
+      <span class="act-badge">📚 國小低年級</span>
+      <span class="act-badge">🏭 彰化花壇</span>
     </div>
   </div>
 
-  <!-- 夏 -->
-  <div class="phase">
-    <div class="phase-label">
-      <div class="phase-dot dot-summer">🌱</div>
-      <div>
-        <div class="phase-season">第一階段 · 夏 · 啟蒙</div>
-        <div class="phase-name">盆栽裡的迷你良田</div>
-        <div class="phase-period">7月底 ～ 8月初，在幼兒園裡種下一盆稻子</div>
-      </div>
-    </div>
-    <div class="phase-content">
-      <p>一切從一個盆栽開始。我們把農田搬進幼兒園，讓孩子第一次用雙手接觸泥土和水——不是觀看，是真正動手做。</p>
-      <div class="phase-tasks">
-        <div class="phase-tasks-title">孩子要做的事</div>
-        <ul>
-          <li>淹水大挑戰：控水讓泥土完全泡在水裡，喚醒土地的活力</li>
-          <li>基肥餐：為泥土拌入基肥，為秧苗準備最營養的第一餐</li>
-          <li>親手插秧，把盆栽帶回教室每天照顧</li>
-        </ul>
-      </div>
+  <!-- 手冊封面旋轉動畫 -->
+  <div class="solar-ring-wrap">
+    <div class="cover-glow"></div>
+    <div class="cover-ring">
+      <img src="images/handbook-cover.png" alt="稻田行事曆：跟著節氣去冒險">
     </div>
   </div>
+</section>
 
-  <div class="bridge">接下來三個月，孩子要在教室裡守護這盆稻子。沒有人幫他們澆水、施肥、趕蟲——那是他們自己的責任。</div>
+<!-- ── 三方案卡片 ── -->
+<section class="programs-section">
+  <p class="section-title">THREE PLANS · 三種方案</p>
+  <p class="programs-lead">選擇適合你們學校的深度，一起踏上這段旅程</p>
 
-  <!-- 秋 -->
-  <div class="phase">
-    <div class="phase-label">
-      <div class="phase-dot dot-autumn">🌾</div>
-      <div>
-        <div class="phase-season">第二階段 · 秋 · 責任</div>
-        <div class="phase-name">守護黃金稻浪</div>
-        <div class="phase-period">9月 ～ 11月，等待、照顧、收割</div>
+  <div class="program-cards">
+
+    <!-- 方案一 -->
+    <div class="program-card featured fade-up d1">
+      <div class="pc-top c1">
+        <span class="featured-tag">⭐ 首推</span>
+        <div class="pc-icon">🌾</div>
+        <div class="pc-name">方案一｜生命之旅</div>
+        <div class="pc-sub">二期作深度食農課程</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-meta">
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">時間</div>
+            <div class="pc-meta-value">8月—12月</div>
+          </div>
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">費用</div>
+            <div class="pc-meta-value">350元／人</div>
+          </div>
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">每梯次</div>
+            <div class="pc-meta-value">約 40 人</div>
+          </div>
+        </div>
+        <p class="pc-desc">跨越整個秋季學期的完整生命課程。從校園插秧到農場控窯，孩子親歷稻米從泥土到餐桌的每一步。</p>
+        <ul class="pc-items">
+          <li>第一階段：校園入班，親手插秧</li>
+          <li>第二階段：學期照護，施肥曬田收割</li>
+          <li>第三階段：農場成果日，碾米＋控窯</li>
+          <li>附全套學習單與小農夫任務卡</li>
+        </ul>
+        <a href="#plan1" class="pc-btn btn-c1">查看完整方案 ↓</a>
       </div>
     </div>
-    <div class="phase-content">
-      <p>這是最考驗孩子的階段。透過反覆的日常照護，「好玩」開始轉化為「責任」，孩子在等待中見證生命的韌性，也體驗農民的辛苦。</p>
-      <div class="phase-tasks">
-        <div class="phase-tasks-title">孩子要做的事</div>
-        <ul>
-          <li>追肥點點名：觀察稻子的生長狀況，適時幫它補充營養</li>
-          <li>隱形護盾：學習噴灑有機防護水，擊退病蟲害</li>
-          <li>稻子洗桑拿（曬田）：排乾水分，強迫稻根往深處扎根</li>
-          <li>等稻穀 80% 轉黃，執行黃金採收，剪下自己的寶藏</li>
-          <li>日光洗禮：將稻穗平鋪曬乾，鎖住大地的風味</li>
-        </ul>
+
+    <!-- 方案二 -->
+    <div class="program-card fade-up d2">
+      <div class="pc-top c2">
+        <div class="pc-icon">🌱</div>
+        <div class="pc-name">方案二｜小農夫初體驗</div>
+        <div class="pc-sub">一期作成長課程</div>
       </div>
+      <div class="pc-body">
+        <div class="pc-meta">
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">時間</div>
+            <div class="pc-meta-value">3月—8月</div>
+          </div>
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">費用</div>
+            <div class="pc-meta-value">150元／人</div>
+          </div>
+        </div>
+        <p class="pc-desc">春季學期的入門選擇。校園盆栽種植搭配碾米廠收穫加工，完整體驗稻米的誕生與變身。</p>
+        <ul class="pc-items">
+          <li>校園啟動：盆栽插秧＋節氣學習單</li>
+          <li>收穫加工：帶稻穀回廠，碾米 DIY</li>
+          <li>認識稻米三階段</li>
+        </ul>
+        <a href="#plan2" class="pc-btn btn-c2">查看完整方案 ↓</a>
+      </div>
+    </div>
+
+    <!-- 方案三 -->
+    <div class="program-card fade-up d3">
+      <div class="pc-top c3">
+        <div class="pc-icon">🏭</div>
+        <div class="pc-name">方案三｜米食文化一日遊</div>
+        <div class="pc-sub">工廠觀光輕體驗</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-meta">
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">時間</div>
+            <div class="pc-meta-value">半天</div>
+          </div>
+          <div class="pc-meta-item">
+            <div class="pc-meta-label">費用</div>
+            <div class="pc-meta-value" style="color:#2e7d32;">免費</div>
+          </div>
+        </div>
+        <p class="pc-desc">校外教學的最佳短程選擇。半天認識稻穀、糙米、白米的差異，親眼見證碾米機的魔法。</p>
+        <ul class="pc-items">
+          <li>正益碾米廠工廠觀光導覽</li>
+          <li>現場碾米流程演示與操作</li>
+          <li>認識米種差異：稻穀→糙米→白米</li>
+        </ul>
+        <a href="#plan3" class="pc-btn btn-c3">查看完整方案 ↓</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 對照表 ── -->
+<section class="compare-section">
+  <div class="compare-inner">
+    <p class="section-title">COMPARE · 方案對照</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="th1">方案一<br>生命之旅</th>
+          <th class="th2">方案二<br>小農夫初體驗</th>
+          <th class="th3">方案三<br>米食文化一日遊</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>建議對象</td>
+          <td>欲深耕食農特色<br>的校園</td>
+          <td>想嘗試盆栽種植<br>的校園</td>
+          <td>一般校外<br>參訪需求</td>
+        </tr>
+        <tr>
+          <td>時間跨度</td>
+          <td>8月—12月<br>（二期稻作）</td>
+          <td>3月—8月<br>（一期稻作）</td>
+          <td>單日（半天）</td>
+        </tr>
+        <tr>
+          <td>實作內容</td>
+          <td>種植、照護、採集<br>碾米、控窯、DIY</td>
+          <td>種植、碾米、DIY</td>
+          <td>觀光、碾米觀摩</td>
+        </tr>
+        <tr>
+          <td>教學資源</td>
+          <td>全套工具<br>學習單＋任務卡</td>
+          <td>學習單＋任務卡</td>
+          <td>口頭導覽</td>
+        </tr>
+        <tr>
+          <td>費用</td>
+          <td><span class="big-price">350元／人</span></td>
+          <td><span class="big-price">150元／人</span></td>
+          <td><span class="free-price">免費</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 方案一 詳細 ── -->
+<div style="background:var(--bg);">
+<div id="plan1" class="detail-section fade-up">
+  <div class="detail-head">
+    <div class="d-badge db1">🌾</div>
+    <div>
+      <div class="d-title">方案一｜二期作「生命之旅」深度食農課程</div>
+      <div class="d-meta">8月 — 12月 · 跨越整個秋季學期 · 350元／人（每梯次約40人）</div>
     </div>
   </div>
+  <div class="phases">
 
-  <div class="bridge">稻穀曬乾了。孩子帶著親手種的稻穀，出發前往正益碾米廠。</div>
-
-  <!-- 冬 -->
-  <div class="phase">
-    <div class="phase-label">
-      <div class="phase-dot dot-winter">🍚</div>
-      <div>
-        <div class="phase-season">第三階段 · 冬 · 感恩</div>
-        <div class="phase-name">產地到餐桌的奇妙變身</div>
-        <div class="phase-period">12月，幼兒園 → 碾米廠 → 實體農場</div>
-      </div>
+    <div class="phase">
+      <div class="ph-dot">🌱</div>
+      <div class="ph-when">第一階段 · 8月 · 大暑～立秋</div>
+      <div class="ph-name">校園入班啟動</div>
+      <ul class="ph-list">
+        <li>由正益碾米廠專人入班指導，讓孩子零距離接觸農業專家</li>
+        <li>淹水大挑戰：控水讓盆栽泥土完全泡在水裡，喚醒土地活力</li>
+        <li>基肥餐：為土壤拌入基肥，準備最營養的第一餐</li>
+        <li>親手插秧，把盆栽帶回教室每天照顧</li>
+        <li>發放「24節氣學習單」與「小農夫任務卡」，陪伴整學期</li>
+      </ul>
     </div>
-    <div class="phase-content">
-      <p>半年的等待在這一天畫下句點。孩子親眼看見稻穀脫殼變成白米，再前往農場化身小農夫採收，最後圍著田間的窯火，用碾米廠的粗糠烤自己採的地瓜——從土地來的，最後也回到土地去。</p>
-      <div class="phase-tasks">
-        <div class="phase-tasks-title">孩子要做的事</div>
-        <ul>
-          <li>魔法碾米見學：見證稻穀脫殼變成白米的奇妙過程</li>
-          <li>小農夫採集：下田採收蘿蔔、地瓜、玉米，感受收成的重量</li>
-          <li>控窯派對：用粗糠點火燒窯，悶烤自己採的地瓜與玉米</li>
-        </ul>
-      </div>
-      <div class="kiln-block">
+
+    <div class="phase">
+      <div class="ph-dot">🌿</div>
+      <div class="ph-when">第二階段 · 9月—11月 · 白露～霜降</div>
+      <div class="ph-name">田間觀察與照護</div>
+      <ul class="ph-list">
+        <li>追肥點點名：依任務卡節奏，進行第一次、第二次追肥</li>
+        <li>隱形護盾：噴灑有機防護水，擊退病蟲害，觀察天敵</li>
+        <li>稻子洗桑拿（曬田）：排乾水分，讓稻根往深處扎根</li>
+        <li>寒露前後觀察孕穗：稻子懷孕了！感受幼穗在稻稈裡悄悄形成</li>
+        <li>色彩偵探：等稻穀 80% 轉黃，執行黃金採收</li>
+        <li>日光洗禮：將稻穗平鋪曬乾，準備送往碾米廠</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="ph-dot">🍚</div>
+      <div class="ph-when">第三階段 · 12月 · 大雪～小寒</div>
+      <div class="ph-name">農場成果日</div>
+      <ul class="ph-list">
+        <li>魔法碾米見學：帶著自己種的稻穀回到正益碾米廠，親眼見證脫殼變白米</li>
+        <li>小農夫採集：下田採收當季蘿蔔、地瓜、玉米，感受收成的重量</li>
+        <li>節慶控窯：用粗糠點火燒窯，悶烤自己採的地瓜與玉米</li>
+      </ul>
+      <div class="kiln-box">
         <h4>🔥 控窯派對：取之土地，還之土地</h4>
-        <p>碾米廠的粗糠和廢棄稻稈，成為燒窯的材料。孩子在田間享用最溫暖的午餐，燃燒後的草木灰再翻入泥土，成為下一季的肥料。這一天，孩子看見了一個完整的零廢棄循環。</p>
+        <p>碾米廠的粗糠與廢棄稻稈成為燃料，孩子在田間享用最溫暖的午餐。燃燒後的草木灰再翻入泥土，成為下一季的肥料——這一天，孩子看見了一個完整的零廢棄循環。</p>
         <div class="kiln-cycle">
           <span class="kiln-step">粗糠＋稻稈</span>
           <span class="kiln-arrow">→</span>
@@ -266,19 +525,117 @@
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- 結語 + 預約 -->
-  <div class="closing">
-    <p>這半年的時間裡，<em>真正被培育長大的不僅是那盆稻米，</em><br>更是孩子們敬天愛地的人格。</p>
-    <div class="booking-box">
-      <h2>預約參訪</h2>
-      <p>歡迎幼兒園老師、家長來電洽詢<br>每年 7 月起開放報名，12 月結業</p>
-      <div class="phone-number">📞 04-7894092</div>
+  </div>
+</div>
+
+</div><!-- end plan1 bg -->
+
+<!-- ── 方案二 詳細 ── -->
+<div style="background:var(--bg-alt); border-top:3px solid var(--border);">
+<div id="plan2" class="detail-section fade-up">
+  <div class="detail-head">
+    <div class="d-badge db2">🌱</div>
+    <div>
+      <div class="d-title">方案二｜一期作「小農夫初體驗」成長課程</div>
+      <div class="d-meta">3月 — 8月 · 春季學期 · 150元／人</div>
     </div>
   </div>
+  <div class="phases">
 
+    <div class="phase">
+      <div class="ph-dot">🌸</div>
+      <div class="ph-when">第一階段 · 3月 · 驚蟄～春分</div>
+      <div class="ph-name">校園啟動</div>
+      <ul class="ph-list">
+        <li>入校進行盆栽種植，發放節氣學習單與任務卡</li>
+        <li>安排 DIY 手作課程，認識稻米的基本知識</li>
+        <li>親手插秧，開始一學期的小農夫生活</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="ph-dot">⚙️</div>
+      <div class="ph-when">第二階段 · 8月 · 大暑～立秋</div>
+      <div class="ph-name">收穫加工</div>
+      <ul class="ph-list">
+        <li>帶著收成的稻穀回到正益碾米廠</li>
+        <li>進行碾米操作，親眼看見稻穀→糙米→白米三個階段</li>
+        <li>了解碾米機的運作原理與稻米加工的奧秘</li>
+      </ul>
+    </div>
+
+  </div>
 </div>
+
+</div><!-- end plan2 bg -->
+
+<!-- ── 方案三 詳細 ── -->
+<div style="background:var(--bg); border-top:3px solid var(--border);">
+<div id="plan3" class="detail-section fade-up" style="padding-bottom:64px;">
+  <div class="detail-head">
+    <div class="d-badge db3">🏭</div>
+    <div>
+      <div class="d-title">方案三｜工廠觀光「米食文化」一日輕體驗</div>
+      <div class="d-meta">半天行程（早上至中午）· 免費回饋方案</div>
+    </div>
+  </div>
+  <div class="phases">
+
+    <div class="phase">
+      <div class="ph-dot">🚌</div>
+      <div class="ph-when">半日行程 · 隨時可預約</div>
+      <div class="ph-name">快速建立米食概念</div>
+      <ul class="ph-list">
+        <li>正益碾米廠工廠觀光導覽，了解在地農業故事</li>
+        <li>現場碾米流程演示與操作，感受機器的力量</li>
+        <li>認識米種差異：稻穀、糙米、白米，從外型到口感</li>
+        <li>適合一般校外教學參訪需求，免費開放申請</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end plan3 bg -->
+
+<!-- ── 孩子帶走什麼 ── -->
+<section class="takeaway-section">
+  <p class="section-title">WHAT CHILDREN TAKE AWAY</p>
+  <h2>孩子將帶走什麼？</h2>
+  <div class="takeaway-grid">
+    <div class="takeaway-card fade-up d1">
+      <div class="tki">🤲</div>
+      <div class="tke">Hands-on</div>
+      <div class="tkz">親手做</div>
+      <div class="tkd">從泥土到餐桌的完整參與，每一個步驟都由自己的雙手完成</div>
+    </div>
+    <div class="takeaway-card fade-up d2">
+      <div class="tki">👁️</div>
+      <div class="tke">Observe</div>
+      <div class="tkz">用心看</div>
+      <div class="tkd">理解氣候與糧食的關係，學會用節氣的眼光看待季節的變化</div>
+    </div>
+    <div class="takeaway-card fade-up d3">
+      <div class="tki">🙏</div>
+      <div class="tke">Gratitude</div>
+      <div class="tkz">知感恩</div>
+      <div class="tkd">親身體會「粒粒皆辛苦」，對食物和農民心懷真實的感謝</div>
+    </div>
+  </div>
+  <a href="食農教育手冊.pdf" target="_blank" style="display:inline-block; background:rgba(255,255,255,0.15); color:#e8f5e9; font-size:12px; font-family:var(--sans); padding:12px 28px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); letter-spacing:1px;">📖 下載食農教育手冊（PDF）</a>
+</section>
+
+<!-- ── 預約 ── -->
+<section class="booking-section">
+  <p class="section-title">CONTACT · 預約洽詢</p>
+  <h2>讓我們一起為孩子<br>種下希望的種子</h2>
+  <p>歡迎幼兒園園長、班級老師、家長來電洽詢<br>我們將依照貴校需求，量身規劃最適合的方案</p>
+  <div class="booking-phone">📞 04-7894092</div>
+  <div class="booking-sub">方案一每年 8 月起開放報名 · 方案三全年可預約</div>
+  <br>
+  <a href="食農教育手冊.pdf" target="_blank" class="handbook-dl">📖 下載食農教育手冊</a>
+</section>
 
 <footer class="site-footer">
   <div class="footer-brand">正益碾米</div>
@@ -287,6 +644,14 @@
     📞 04-7894092 ｜ 📍 彰化縣花壇鄉金墩村金福街350號
   </div>
 </footer>
+
+<script>
+  // ── 捲動淡入 ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
